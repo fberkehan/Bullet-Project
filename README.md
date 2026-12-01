@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Bullet Project (Event Ticketing UI)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React web app for browsing events and adding tickets to a cart, using the etkinlik.io events API.
 
-## Available Scripts
+## Overview
+The app lists current events, categories and venues fetched from the etkinlik.io API, shows event details with an embedded map, and lets users add tickets to a shopping cart. Past events are listed separately. Ticket prices are generated randomly in the UI because the API provides none, and there is no real payment or backend. Built as a team project.
 
-In the project directory, you can run:
+## Features
+- Home page with event slider and listing
+- Category list and per-category event pages
+- Event detail page: poster, description, venue, dates, embedded Google map, call and directions buttons
+- Venue page listing all events at that venue
+- Time-based event view and a page for past events
+- Shopping cart sidebar with quantities and total (client-side state only)
 
-### `npm start`
+## Tech stack
+React 18, React Router 6, axios, Material UI, Bootstrap 5, Splide / react-slick, moment, Create React App.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Getting started
+```bash
+npm install
+cp .env.example .env
+npm start
+```
+Fill in `.env`, then open http://localhost:3000. The `.env` file is git-ignored.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Environment variables:
+- `REACT_APP_ETKINLIK_API_KEY` - your etkinlik.io API key (sent as the `X-Etkinlik-Token` header)
+- `REACT_APP_GOOGLE_MAPS_API_KEY` - Google Maps Embed API key, used for the fallback address map
 
-### `npm test`
+## Project structure
+- `src/pages/` - home, categories, category, past tickets, event details
+- `src/components/` - navigation, sliders, search, cart sidebar, API service (`services/api.jsx`)
+- `src/ticketManagment.js` - cart and data context providers
+- `src/assets/` - CSS, fonts, images
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Notes
+This is an early project from 2023 kept for reference. It depends on the external etkinlik.io API.

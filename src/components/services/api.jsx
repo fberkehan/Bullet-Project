@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const BASE_URL = 'https://backend.etkinlik.io/api/v2';
-const API_KEY = 'YOUR_ETKINLIK_API_KEY'; 
+const API_KEY = process.env.REACT_APP_ETKINLIK_API_KEY; 
 
 const headers = {
   'Content-Type': 'application/json',
